@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+    h1 { color: #ff4d6d; }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+    .yes { background: #ff4d6d; color: white; }
+    .no { background: #ccc; }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="page1">
+    <h1>Hey my love 💕</h1>
+    <p>I have something important to ask you…</p>
+    <button class="yes" onclick="nextPage(2)">Click here 💌</button>
+  </div>
+
+  <div class="card" id="page2" style="display:none;">
+    <h1>Will you be my Valentine? 💖🌹</h1>
+    <button class="yes" onclick="nextPage(3)">YES 😍</button>
+    <button class="no" onmouseover="runAway(this)">No 🙄</button>
+  </div>
+
+  <div class="card" id="page3" style="display:none;">
+    <h1>YAY!!! ❤️🎉</h1>
+    <p>I can’t wait to spend Valentine’s Day with you 💘<br>
+    You make me so happy 🥰</p>
+  </div>
+
+  <script>
+    function nextPage(page) {
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "none";
+      document.getElementById("page3").style.display = "none";
+      document.getElementById("page" + page).style.display = "block";
+    }
+
+    function runAway(btn) {
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * 80 + "%";
+      btn.style.top = Math.random() * 80 + "%";
+    }
+  </script>
+
+</body>
+</html>
+
